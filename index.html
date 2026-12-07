@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>名蜀风情酒店 · 四川德阳三星堆文化主题精品酒店</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: 思源宋体 & 思源黑体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cinnabar: {
+              DEFAULT: '#8C1D18',
+              dark: '#5A0F0C',
+              light: '#B52B24',
+            },
+            bronze: {
+              DEFAULT: '#D4AF37',
+              dark: '#9E7B2F',
+              light: '#F3E5AB',
+            },
+            parchment: {
+              DEFAULT: '#FAF3E8',
+              dark: '#F0E4D2',
+              card: '#FFFDF9',
+            },
+            ink: {
+              DEFAULT: '#2B1B17',
+              muted: '#6E564F',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif SC"', 'serif'],
+            sans: ['"Noto Sans SC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF3E8;
+      color: #2B1B17;
+      font-family: 'Noto Sans SC', sans-serif;
+      scroll-behavior: smooth;
+    }
+    /* 中式回纹与暖金装饰边框 */
+    .chinese-border {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: inset 0 0 0 3px #FFFDF9, inset 0 0 0 4px rgba(140, 29, 24, 0.2);
+    }
+    /* 篆刻印章效果 */
+    .seal-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #8C1D18;
+      color: #8C1D18;
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 3px;
+      line-height: 1.1;
+      letter-spacing: 0.1em;
+    }
+    /* 暖红宫廷渐变背景 */
+    .palace-gradient {
+      background: linear-gradient(135deg, #5A0F0C 0%, #8C1D18 55%, #6E1410 100%);
+    }
+    /* 太阳神鸟旋转慢动画 */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-sunbird {
+      animation: spinSlow 48s linear infinite;
+    }
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF3E8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8C1D18;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cinnabar selection:text-bronze-light">
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-40 palace-gradient text-parchment shadow-lg border-b border-bronze/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- 品牌标识 -->
+      <a href="#" class="flex items-center space-x-3 group">
+        <div class="w-11 h-11 rounded-full border-2 border-bronze flex items-center justify-center bg-cinnabar-dark shadow-inner relative">
+          <!-- 定制 SVG 太阳神鸟图腾 -->
+          <svg class="w-7 h-7 text-bronze animate-sunbird" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="32" cy="32" r="10" stroke-dasharray="3 2"/>
+            <path d="M32 6 C36 16, 46 16, 54 12 C46 22, 48 28, 58 32 C48 36, 46 42, 54 52 C46 48, 36 48, 32 58 C28 48, 18 48, 10 52 C18 42, 16 36, 6 32 C16 28, 18 22, 10 12 C18 16, 28 16, 32 6 Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-bronze-light">名蜀风情酒店</span>
+            <span class="text-[11px] px-1.5 py-0.5 bg-bronze text-cinnabar-dark font-bold rounded-sm">德阳·三星堆</span>
+          </div>
+          <p class="text-[11px] tracking-[0.2em] text-parchment/75 uppercase">Mingshu Cultural Hotel · Deyang</p>
+        </div>
+      </a>
+
+      <!-- 导航链接 -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+        <a href="#rooms" class="hover:text-bronze transition">古蜀主题客房</a>
+        <a href="#culture" class="hover:text-bronze transition">三星堆礼遇</a>
+        <a href="#dining" class="hover:text-bronze transition">蜀味茶宴</a>
+        <a href="#guide" class="hover:text-bronze transition">德阳文旅动线</a>
+      </nav>
+
+      <!-- 右侧操作按钮 -->
+      <div class="flex items-center space-x-3">
+        <button onclick="openOrdersModal()" class="relative inline-flex items-center px-3.5 py-2 rounded border border-bronze/60 text-bronze-light hover:bg-bronze hover:text-cinnabar-dark transition text-sm font-medium">
+          <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          我的订单
+          <span id="orderBadge" class="ml-1.5 px-1.5 py-0.2 bg-bronze text-cinnabar-dark text-xs font-bold rounded-full">0</span>
+        </button>
+        <a href="#rooms" class="hidden sm:inline-block px-4 py-2 bg-bronze text-cinnabar-dark font-bold rounded shadow hover:bg-bronze-light transition text-sm">
+          立即订房
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 沉浸式主视觉 Banner -->
+  <section class="relative overflow-hidden palace-gradient text-parchment">
+    <!-- 背景纹理与中式窗棂光影 -->
+    <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center mix-blend-luminosity"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-cinnabar-dark/95 via-cinnabar/85 to-cinnabar-dark/90"></div>
+
+    <!-- 右侧青铜神鸟暗纹装饰 -->
+    <div class="hidden lg:block absolute -right-24 -top-20 opacity-10 pointer-events-none">
+      <svg class="w-[520px] h-[520px] text-bronze" viewBox="0 0 200 200" fill="currentColor">
+        <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="10 6"/>
+        <circle cx="100" cy="100" r="65" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M100 15 L112 65 L165 50 L125 88 L175 115 L120 118 L145 168 L100 132 L55 168 L80 118 L25 115 L75 88 L35 50 L88 65 Z"/>
+      </svg>
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cinnabar-dark/80 border border-bronze/50 text-bronze-light text-xs tracking-widest mb-6">
+          <span>四川 · 德阳 · 旌阳区</span>
+          <span>|</span>
+          <span>距三星堆博物馆车程约 25 分钟</span>
+        </div>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-bronze-light mb-6">
+          梦回三千年古蜀<br/>
+          <span class="text-white">宿于朱红雅韵之中</span>
+        </h1>
+        <p class="text-base sm:text-lg text-parchment/90 leading-relaxed mb-8 font-light">
+          名蜀风情酒店以古蜀三星堆青铜文明为魂，融汇传统朱砂红宫廷美学与新中式院落雅居。一砖一瓦皆藏神树之灵，一茶一宿尽显巴蜀暖意。
+        </p>
+
+        <!-- 快捷搜索预订栏 -->
+        <div class="bg-parchment-card text-ink p-4 sm:p-6 rounded-lg shadow-2xl chinese-border">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+            <div>
+              <label class="block text-xs font-bold text-cinnabar uppercase tracking-wider mb-1">入住日期</label>
+              <input type="date" id="searchCheckIn" class="w-full px-3 py-2.5 bg-parchment border border-bronze/50 rounded text-sm focus:outline-none focus:border-cinnabar" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-cinnabar uppercase tracking-wider mb-1">离店日期</label>
+              <input type="date" id="searchCheckOut" class="w-full px-3 py-2.5 bg-parchment border border-bronze/50 rounded text-sm focus:outline-none focus:border-cinnabar" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-cinnabar uppercase tracking-wider mb-1">主题偏好</label>
+              <select id="searchCategory" class="w-full px-3 py-2.5 bg-parchment border border-bronze/50 rounded text-sm focus:outline-none focus:border-cinnabar">
+                <option value="all">全部三星堆主题房型</option>
+                <option value="bronze">青铜神韵 · 尊享大床</option>
+                <option value="family">纵目研学 · 亲子套房</option>
+                <option value="courtyard">朱红雅院 · 中式双床</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-cinnabar uppercase tracking-wider mb-1">入住人数</label>
+              <select id="searchGuests" class="w-full px-3 py-2.5 bg-parchment border border-bronze/50 rounded text-sm focus:outline-none focus:border-cinnabar">
+                <option value="1">1 位成人</option>
+                <option value="2" selected>2 位成人</option>
+                <option value="3">2 成人 + 1 儿童</option>
+                <option value="4">4 位宾客（家庭）</option>
+              </select>
+            </div>
+            <div>
+              <button onclick="filterRooms()" class="w-full py-2.5 px-4 bg-cinnabar hover:bg-cinnabar-dark text-bronze-light font-bold rounded shadow-md transition flex items-center justify-center space-x-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <span>查询房态</span>
+              </button>
+            </div>
+          </div>
+          <div class="mt-3 pt-3 border-t border-bronze/25 flex flex-wrap items-center justify-between text-xs text-ink-muted gap-2">
+            <span>🎁 专属礼遇码：<strong class="text-cinnabar">SANXINGDUI</strong>（享全单 9 折） / <strong class="text-cinnabar">DEYANG88</strong>（立减 ¥120）</span>
+            <span id="nightSummaryText" class="font-medium text-cinnabar">默认预订：1 晚</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 酒店核心特色三栏 -->
+  <section class="py-12 bg-parchment-dark/60 border-b border-bronze/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-parchment-card p-6 rounded-lg chinese-border flex items-start space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-cinnabar text-bronze flex items-center justify-center shrink-0 font-serif text-xl font-bold">器</div>
+        <div>
+          <h3 class="font-serif text-lg font-bold text-cinnabar">三星堆馆藏级美学复刻</h3>
+          <p class="text-sm text-ink-muted mt-1 leading-relaxed">客房融入青铜神树灯饰、黄金面具浮雕壁画与玉璋纹样地毯，沉浸式体验古蜀王都风华。</p>
+        </div>
+      </div>
+      <div class="bg-parchment-card p-6 rounded-lg chinese-border flex items-start space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-cinnabar text-bronze flex items-center justify-center shrink-0 font-serif text-xl font-bold">红</div>
+        <div>
+          <h3 class="font-serif text-lg font-bold text-cinnabar">暖色朱红新中式空间</h3>
+          <p class="text-sm text-ink-muted mt-1 leading-relaxed">甄选川西楠木家具搭配朱砂红漆器与暖金纱幔，柔和暖光营造归家般的温润仪式感。</p>
+        </div>
+      </div>
+      <div class="bg-parchment-card p-6 rounded-lg chinese-border flex items-start space-x-4">
+        <div class="w-12 h-12 rounded-lg bg-cinnabar text-bronze flex items-center justify-center shrink-0 font-serif text-xl font-bold">礼</div>
+        <div>
+          <h3 class="font-serif text-lg font-bold text-cinnabar">三星堆博物馆 VIP 礼遇</h3>
+          <p class="text-sm text-ink-muted mt-1 leading-relaxed">住客专享每日定时往返三星堆博物馆接驳专车、古蜀非遗青铜拓印体验及汉服妆造预约。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 客房预订展示区 -->
+  <section id="rooms" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <div class="seal-stamp text-xs mb-2">名蜀雅居 · 客房甄选</div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cinnabar">三星堆文化主题客房</h2>
+        <p class="text-ink-muted mt-2 text-sm sm:text-base">每一间客房均以古蜀文物命名，配备智能中式客控、川红工夫茶具与乳胶护脊床垫。</p>
+      </div>
+
+      <!-- 排序与快速筛选标签 -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="setQuickFilter('all')" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-bold bg-cinnabar text-bronze-light transition" data-filter="all">全部房型 (6)</button>
+        <button onclick="setQuickFilter('bronze')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-parchment-card border border-cinnabar/30 text-cinnabar hover:bg-cinnabar/10 transition" data-filter="bronze">青铜神韵</button>
+        <button onclick="setQuickFilter('family')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-parchment-card border border-cinnabar/30 text-cinnabar hover:bg-cinnabar/10 transition" data-filter="family">亲子研学</button>
+        <button onclick="setQuickFilter('courtyard')" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-parchment-card border border-cinnabar/30 text-cinnabar hover:bg-cinnabar/10 transition" data-filter="courtyard">新中式庭院</button>
+        <select id="sortSelect" onchange="renderRooms()" class="px-3 py-1.5 rounded-full text-xs font-medium bg-parchment-card border border-bronze text-ink focus:outline-none">
+          <option value="default">推荐排序</option>
+          <option value="price-asc">价格：从低到高</option>
+          <option value="price-desc">价格：从高到低</option>
+          <option value="area-desc">面积：从大到小</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 房型卡片网格 -->
+    <div id="roomsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- 由 JavaScript 动态渲染 -->
+    </div>
+  </section>
+
+  <!-- 三星堆文化体验礼遇板块 -->
+  <section id="culture" class="py-16 palace-gradient text-parchment relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-3 py-1 border border-bronze text-bronze text-xs tracking-widest mb-3">古蜀非遗 · 沉浸体验</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-bronze-light">住店专享三星堆文化礼遇</h2>
+        <p class="text-parchment/80 mt-3 text-sm sm:text-base">预订任意主题房型，即可在酒店大堂「神树工坊」预约以下文化体验活动。</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-cinnabar-dark/80 border border-bronze/40 rounded-lg p-6 hover:border-bronze transition">
+          <div class="text-bronze font-serif text-2xl font-bold mb-2">01 · 青铜拓印</div>
+          <h3 class="text-lg font-bold text-white mb-2">非遗古蜀纹样拓印</h3>
+          <p class="text-xs text-parchment/80 leading-relaxed mb-4">使用传统宣纸与朱砂墨宝，亲手拓印青铜纵目面具与太阳神鸟卷轴，可装裱带走作纪念。</p>
+          <span class="text-xs text-bronze-light font-medium">每日 15:00 - 17:00 · 住客免费</span>
+        </div>
+        <div class="bg-cinnabar-dark/80 border border-bronze/40 rounded-lg p-6 hover:border-bronze transition">
+          <div class="text-bronze font-serif text-2xl font-bold mb-2">02 · 汉服雅集</div>
+          <h3 class="text-lg font-bold text-white mb-2">古蜀祭司与汉服换装</h3>
+          <p class="text-xs text-parchment/80 leading-relaxed mb-4">酒店提供百余套明制汉服与古蜀风情服饰，在朱红回廊与中式园林中定格国风大片。</p>
+          <span class="text-xs text-bronze-light font-medium">含基础发饰 · 住客享 2 小时免费</span>
+        </div>
+        <div class="bg-cinnabar-dark/80 border border-bronze/40 rounded-lg p-6 hover:border-bronze transition">
+          <div class="text-bronze font-serif text-2xl font-bold mb-2">03 · 博物馆专线</div>
+          <h3 class="text-lg font-bold text-white mb-2">三星堆新馆 VIP 接驳</h3>
+          <p class="text-xs text-parchment/80 leading-relaxed mb-4">酒店专属商务车直达三星堆博物馆新馆入口，随车附赠电子导览图与重点文物讲解手册。</p>
+          <span class="text-xs text-bronze-light font-medium">每日 08:30 / 13:30 准点发车</span>
+        </div>
+        <div class="bg-cinnabar-dark/80 border border-bronze/40 rounded-lg p-6 hover:border-bronze transition">
+          <div class="text-bronze font-serif text-2xl font-bold mb-2">04 · 围炉煮茶</div>
+          <h3 class="text-lg font-bold text-white mb-2">德阳罗江桂花茶夜话</h3>
+          <p class="text-xs text-parchment/80 leading-relaxed mb-4">夜晚于酒店中庭红灯笼下围炉煮茶，品尝川西手工米花糖、孝泉果汁牛肉等德阳名小吃。</p>
+          <span class="text-xs text-bronze-light font-medium">每晚 19:30 - 22:00 · 雅集茶座</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 餐饮与德阳文旅攻略 -->
+  <section id="dining" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <!-- 左侧：蜀味茶宴 -->
+      <div class="bg-parchment-card p-8 rounded-xl chinese-border">
+        <div class="seal-stamp text-xs mb-3">舌尖德阳 · 名蜀珍馐</div>
+        <h2 class="font-serif text-3xl font-bold text-cinnabar mb-4">「金乌轩」新派川菜与青铜主题宴</h2>
+        <p class="text-sm text-ink-muted leading-relaxed mb-6">
+          酒店二层「金乌轩」中餐厅由川菜大师主理，将三星堆文物造型融入创意摆盘。入住即享双人川式九宫格营养早餐（含德阳干拌面、红油抄手、现磨豆浆）。
+        </p>
+        <div class="space-y-3 border-t border-bronze/30 pt-4 text-sm">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-ink">🍲 三星堆青铜鼎沸腾水煮鱼</span>
+            <span class="text-cinnabar font-bold">招牌必点</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-ink">🥩 广汉缠丝兔拼孝泉果汁牛肉</span>
+            <span class="text-cinnabar font-bold">德阳非遗冷盘</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-ink">🍵 黄金面具慕斯配蒙顶山甘露</span>
+            <span class="text-cinnabar font-bold">文创下午茶</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：德阳文旅动线 -->
+      <div id="guide" class="space-y-5">
+        <div class="seal-stamp text-xs">德阳三日 · 古蜀寻踪</div>
+        <h2 class="font-serif text-3xl font-bold text-cinnabar">下榻名蜀，畅游德阳人文精华</h2>
+        <div class="space-y-4">
+          <div class="p-4 bg-parchment-card rounded-lg border-l-4 border-cinnabar shadow-sm">
+            <div class="flex justify-between items-center">
+              <h4 class="font-bold text-cinnabar">第一站：三星堆博物馆（新馆）</h4>
+              <span class="text-xs px-2 py-0.5 bg-cinnabar/10 text-cinnabar rounded">距酒店 18 km · 约 25 分钟</span>
+            </div>
+            <p class="text-xs text-ink-muted mt-1">近距离震撼观赏青铜大立人像、青铜神树、黄金面具与青铜纵目面具。</p>
+          </div>
+          <div class="p-4 bg-parchment-card rounded-lg border-l-4 border-bronze shadow-sm">
+            <div class="flex justify-between items-center">
+              <h4 class="font-bold text-cinnabar">第二站：德阳文庙 & 钟鼓楼</h4>
+              <span class="text-xs px-2 py-0.5 bg-cinnabar/10 text-cinnabar rounded">距酒店 2.5 km · 约 8 分钟</span>
+            </div>
+            <p class="text-xs text-ink-muted mt-1">中国西部保存最完整、规模最宏伟的文庙建筑群，红墙琉璃瓦与酒店风格相映成趣。</p>
+          </div>
+          <div class="p-4 bg-parchment-card rounded-lg border-l-4 border-cinnabar shadow-sm">
+            <div class="flex justify-between items-center">
+              <h4 class="font-bold text-cinnabar">第三站：罗江白马关庞统祠</h4>
+              <span class="text-xs px-2 py-0.5 bg-cinnabar/10 text-cinnabar rounded">距酒店 24 km · 约 30 分钟</span>
+            </div>
+            <p class="text-xs text-ink-muted mt-1">漫步古蜀道金牛道驿站，探访三国文化圣地，品尝正宗罗江豆鸡。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="palace-gradient text-parchment/85 border-t-2 border-bronze">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <h3 class="font-serif text-xl font-bold text-bronze-light mb-3">名蜀风情酒店</h3>
+        <p class="text-xs leading-relaxed text-parchment/75">
+          四川省德阳市旌阳区天山南路一段 · 古蜀文化主题精品酒店<br/>
+          24小时礼宾专线：0838-8888-9999<br/>
+          入住时间：14:00 以后 | 离店时间：次日 12:00 以前
+        </p>
+      </div>
+      <div>
+        <h4 class="font-bold text-bronze-light mb-3">快捷导航</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#rooms" class="hover:text-bronze">三星堆主题客房预订</a></li>
+          <li><a href="#culture" class="hover:text-bronze">非遗拓印与汉服礼遇</a></li>
+          <li><a href="#dining" class="hover:text-bronze">金乌轩川菜美食</a></li>
+          <li><button onclick="openOrdersModal()" class="hover:text-bronze">查询我的电子入住凭证</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-bronze-light mb-3">温馨提示</h4>
+        <p class="text-xs leading-relaxed text-parchment/75">
+          所有在线预订均支持入住前 24 小时免费取消。到店凭电子确认单编号即可在 VIP 专属茶歇区办理快速入住。
+        </p>
+      </div>
+    </div>
+    <div class="bg-cinnabar-dark py-4 text-center text-xs text-parchment/60 border-t border-bronze/20">
+      © 2026 名蜀风情酒店（四川德阳） Mingshu Cultural Hotel. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- ================= 模态框 1：客房详情与在线预订弹窗 ================= -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-parchment-card w-full max-w-3xl rounded-xl shadow-2xl chinese-border overflow-hidden my-8 animate-fadeIn">
+      <!-- 弹窗头部 -->
+      <div class="palace-gradient px-6 py-4 flex items-center justify-between text-bronze-light">
+        <div>
+          <span class="text-xs tracking-widest opacity-80">在线预订 · 尊享礼遇</span>
+          <h3 id="modalRoomName" class="font-serif text-xl sm:text-2xl font-bold">房型名称</h3>
+        </div>
+        <button onclick="closeBookingModal()" class="w-8 h-8 rounded-full bg-cinnabar-dark/60 text-white hover:bg-bronze hover:text-cinnabar-dark flex items-center justify-center transition">✕</button>
+      </div>
+
+      <div class="p-6 max-h-[82vh] overflow-y-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 左侧：房型展示与文化背景 -->
+          <div>
+            <img id="modalRoomImg" src="" alt="客房实景" class="w-full h-48 object-cover rounded-lg border border-bronze/40 shadow" />
+            <div class="mt-3 flex flex-wrap gap-2" id="modalRoomTags"></div>
+            <p id="modalRoomDesc" class="text-xs text-ink-muted mt-3 leading-relaxed"></p>
+            <div class="mt-4 p-3 bg-parchment rounded border border-bronze/30 text-xs space-y-1.5">
+              <div class="font-bold text-cinnabar">客房配置与礼遇：</div>
+              <div id="modalRoomAmenities" class="text-ink-muted"></div>
+            </div>
+          </div>
+
+          <!-- 右侧：预订信息表单 -->
+          <form id="bookingForm" onsubmit="submitBooking(event)" class="space-y-3.5">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-cinnabar mb-1">入住日期 *</label>
+                <input type="date" id="bookCheckIn" required onchange="recalcPrice()" class="w-full px-3 py-2 bg-parchment border border-bronze/50 rounded text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cinnabar mb-1">离店日期 *</label>
+                <input type="date" id="bookCheckOut" required onchange="recalcPrice()" class="w-full px-3 py-2 bg-parchment border border-bronze/50 rounded text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-cinnabar mb-1">预订间数</label>
+                <select id="bookRoomCount" onchange="recalcPrice()" class="w-full px-3 py-2 bg-parchment border border-bronze/50 rounded text-xs">
+                  <option value="1">1 间</option>
+                  <option value="2">2 间</option>
+                  <option value="3">3 间</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-cinnabar mb-1">增值文化体验</label>
+                <select id="bookAddon" onchange="recalcPrice()" class="w-full px-3 py-2 bg-parchment border border-bronze/50 rounded text-xs">
+                  <option value="0">基础含双早（¥0）</option>
+                  <option value="98">三星堆博物馆 VIP 专车接送（+¥98）</option>
+                  <option value="168">双人汉服妆造 + 青铜拓印礼盒（+¥168）</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-cinnabar mb-1">入住人姓名 *</label>
+              <input type="text" id="bookGuestName" required placeholder="请输入真实姓名（用于办理入住）" class="w-full px-3 py-2 bg-parchment border border-bronze/50 rounded text-xs" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-cinnabar mb-1">联系手机号 *</label>
+              <input type="tel" id="bookGuestPhone" required placeholder="请输入11位手机号码" class="w-full px-3 py-2 bg-parchment border border-bronze/50 rounded text-xs" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-cinnabar mb-1">优惠礼遇码（选填）</label>
+              <div class="flex space-x-2">
+                <input type="text" id="bookPromoCode" placeholder="输入 SANXINGDUI 或 DEYANG88" class="flex-1 px-3 py-2 bg-parchment border border-bronze/50 rounded text-xs uppercase" />
+                <button type="button" onclick="applyPromo()" class="px-3 py-2 bg-cinnabar/10 text-cinnabar border border-cinnabar/40 rounded text-xs font-bold hover:bg-cinnabar hover:text-white transition">使用</button>
+              </div>
+              <p id="promoFeedback" class="text-[11px] mt-1 text-cinnabar hidden"></p>
+            </div>
+
+            <!-- 费用实时核算面板 -->
+            <div class="p-3.5 bg-cinnabar/5 border border-cinnabar/25 rounded-lg space-y-1 text-xs">
+              <div class="flex justify-between text-ink-muted">
+                <span id="priceBreakdownText">¥688 × 1 晚 × 1 间</span>
+                <span id="subtotalText">¥688</span>
+              </div>
+              <div class="flex justify-between text-ink-muted" id="addonRow" style="display:none;">
+                <span>文化体验礼遇</span>
+                <span id="addonPriceText">+¥0</span>
+              </div>
+              <div class="flex justify-between text-green-700 font-medium" id="discountRow" style="display:none;">
+                <span>礼遇码减免</span>
+                <span id="discountText">-¥0</span>
+              </div>
+              <div class="pt-2 border-t border-cinnabar/20 flex justify-between items-baseline">
+                <span class="font-bold text-ink">订单总价（到店/在线担保）</span>
+                <span id="totalPriceText" class="text-xl font-serif font-bold text-cinnabar">¥688</span>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 palace-gradient text-bronze-light font-bold rounded-lg shadow-lg hover:opacity-95 transition text-sm tracking-wider">
+              确认提交预订 · 生成电子凭证
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 模态框 2：我的订单与电子凭证中心 ================= -->
+  <div id="ordersModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="bg-parchment-card w-full max-w-2xl rounded-xl shadow-2xl chinese-border overflow-hidden my-8">
+      <div class="palace-gradient px-6 py-4 flex items-center justify-between text-bronze-light">
+        <div>
+          <span class="text-xs tracking-widest opacity-80">宾客中心 · 本地凭证库</span>
+          <h3 class="font-serif text-xl font-bold">我的名蜀预订订单</h3>
+        </div>
+        <button onclick="closeOrdersModal()" class="w-8 h-8 rounded-full bg-cinnabar-dark/60 text-white hover:bg-bronze hover:text-cinnabar-dark flex items-center justify-center transition">✕</button>
+      </div>
+      <div id="ordersListContainer" class="p-6 max-h-[75vh] overflow-y-auto space-y-4">
+        <!-- 动态渲染订单列表 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 模态框 3：预订成功电子确认单 ================= -->
+  <div id="voucherModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-parchment-card w-full max-w-md rounded-xl shadow-2xl chinese-border p-6 text-center relative">
+      <div class="w-14 h-14 mx-auto rounded-full bg-cinnabar text-bronze flex items-center justify-center text-2xl font-bold mb-3 shadow">✓</div>
+      <div class="seal-stamp text-xs mb-2">名蜀风情 · 电子入住凭证</div>
+      <h3 class="font-serif text-2xl font-bold text-cinnabar">预订已确认！</h3>
+      <p class="text-xs text-ink-muted mt-1">恭候阁下莅临四川德阳·名蜀风情酒店</p>
+
+      <div id="voucherContent" class="mt-5 p-4 bg-parchment rounded-lg border border-bronze/50 text-left text-xs space-y-2">
+        <!-- 动态插入凭证内容 -->
+      </div>
+
+      <div class="mt-6 flex space-x-3">
+        <button onclick="closeVoucherModal()" class="flex-1 py-2.5 border border-cinnabar text-cinnabar font-bold rounded hover:bg-cinnabar/5 transition text-xs">返回首页</button>
+        <button onclick="closeVoucherModal(); openOrdersModal();" class="flex-1 py-2.5 bg-cinnabar text-bronze-light font-bold rounded hover:bg-cinnabar-dark transition text-xs">查看全部订单</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JavaScript 核心业务逻辑 ================= -->
+  <script>
+    // 1. 四川德阳·名蜀风情酒店三星堆文化主题房型数据库
+    const ROOMS_DATA = [
+      {
+        id: 'ms-01',
+        name: '金乌负日 · 青铜主题大床房',
+        category: 'bronze',
+        categoryLabel: '青铜神韵',
+        price: 588,
+        area: 42,
+        bed: '2.0m 楠木雕花大床',
+        maxGuests: 2,
+        badge: '人气爆款',
+        image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80',
+        tags: ['太阳神鸟浮雕', '川红工夫茶具', '含双人德阳早膳'],
+        desc: '灵感源自三星堆“太阳神鸟”金饰与青铜神树，床头以朱红漆器工艺镶嵌鎏金太阳神鸟图腾，暖金纱幔营造典雅温暖的中式睡眠氛围。',
+        amenities: '智能中式语音客控 · 定制青铜纹样茶具 · 戴森吹风机 · 免费迷你吧 · 24小时管家'
+      },
+      {
+        id: 'ms-02',
+        name: '纵目神游 · 古蜀文化亲子套房',
+        category: 'family',
+        categoryLabel: '亲子研学',
+        price: 868,
+        area: 65,
+        bed: '1.8m 大床 + 1.35m 考古主题帐篷床',
+        maxGuests: 4,
+        badge: '亲子首选',
+        image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80',
+        tags: ['三星堆考古盲盒', '儿童汉服体验', '独立会客厅'],
+        desc: '专为家庭出游打造，套房内设有古蜀文物绘本角与“小小考古家”青铜面具拼装互动区，让孩子在旅途中爱上三千年巴蜀历史。',
+        amenities: '儿童专属洗漱包 · 三星堆考古科普绘本 · 独立亲子游戏区 · 含三大一小早餐'
+      },
+      {
+        id: 'ms-03',
+        name: '玉璋礼乐 · 新中式庭院双床房',
+        category: 'courtyard',
+        categoryLabel: '新中式庭院',
+        price: 648,
+        area: 48,
+        bed: '两张 1.35m 舒睡单人床',
+        maxGuests: 2,
+        badge: '私享庭院',
+        image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80',
+        tags: ['独立中式露台', '青铜编钟音箱', '罗江桂花茶礼'],
+        desc: '推窗即见朱红回廊与竹影青石庭院，室内饰以古蜀玉璋几何纹屏风，暖色木质格栅搭配柔和灯带，静谧雅致。',
+        amenities: '私享观景小院 · 户外中式茶桌 · 乳胶零压床垫 · 高速千兆光纤网络'
+      },
+      {
+        id: 'ms-04',
+        name: '神树通天 · 全景复式总统套房',
+        category: 'bronze',
+        categoryLabel: '青铜神韵',
+        price: 1688,
+        area: 120,
+        bed: '2.2m 宫廷架子大床',
+        maxGuests: 4,
+        badge: '尊享奢华',
+        image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=80',
+        tags: ['挑高复式空间', '私享汉服写真', '免费专车接送三星堆'],
+        desc: '酒店旗舰套房，挑高客厅矗立等比例微缩“一号青铜神树”艺术装置，配备独立品茗室、红木书房及全景落地窗。',
+        amenities: '三星堆博物馆专车往返 · 行政酒廊全天候礼遇 · 定制丝绸睡袍 · 欢迎果盘与川红茶宴'
+      },
+      {
+        id: 'ms-05',
+        name: '青铜立人 · 雅致行政大床房',
+        category: 'bronze',
+        categoryLabel: '青铜神韵',
+        price: 528,
+        area: 38,
+        bed: '1.8m 舒适大床',
+        maxGuests: 2,
+        badge: '商旅优选',
+        image: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80',
+        tags: ['人体工学茶书桌', '静音双层玻璃', '延迟退房至14:00'],
+        desc: '兼顾商务高效与中式美学，暖红色刺绣抱枕点缀素雅亚麻床品，提供宽敞中式书案与极速网络，适合出差与文化漫游。',
+        amenities: '免费衣物熨烫服务 · 蒙顶山绿茶包 · 智能马桶 · 免费停车券'
+      },
+      {
+        id: 'ms-06',
+        name: '月光宝盒 · 古蜀星空露台亲子房',
+        category: 'family',
+        categoryLabel: '亲子研学',
+        price: 788,
+        area: 56,
+        bed: '1.8m 大床 + 1.2m 榻榻米',
+        maxGuests: 3,
+        badge: '观星露台',
+        image: 'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=900&q=80',
+        tags: ['古蜀星象顶灯', '私享观景露台', '赠青铜拓印体验'],
+        desc: '以三星堆“龟背形网格状器”与古蜀天象文化为灵感，夜间开启星空氛围灯宛如置身古蜀祭祀星河，配备宽敞观景榻榻米。',
+        amenities: '天文观星望远镜 · 赠双人非遗青铜拓印体验 · 品牌全套洗护 · 双人早餐'
+      }
+    ];
+
+    // 状态变量
+    let currentCategory = 'all';
+    let selectedRoom = null;
+    let appliedDiscount = { type: 'none', value: 0, code: '' };
+
+    // 初始化日期（默认今天入住，明天离店）
+    function initDates() {
+      const today = new Date();
+      const tomorrow = new Date(today);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+
+      const fmt = d => d.toISOString().split('T')[0];
+      document.getElementById('searchCheckIn').value = fmt(today);
+      document.getElementById('searchCheckOut').value = fmt(tomorrow);
+      document.getElementById('searchCheckIn').min = fmt(today);
+      document.getElementById('searchCheckOut').min = fmt(tomorrow);
+
+      updateNightSummary();
+    }
+
+    function calcNights(inStr, outStr) {
+      if (!inStr || !outStr) return 1;
+      const d1 = new Date(inStr);
+      const d2 = new Date(outStr);
+      const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+      return diff > 0 ? diff : 1;
+    }
+
+    function updateNightSummary() {
+      const inVal = document.getElementById('searchCheckIn').value;
+      const outVal = document.getElementById('searchCheckOut').value;
+      const nights = calcNights(inVal, outVal);
+      document.getElementById('nightSummaryText').textContent = `当前选择入住：${nights} 晚`;
+    }
+
+    document.getElementById('searchCheckIn').addEventListener('change', updateNightSummary);
+    document.getElementById('searchCheckOut').addEventListener('change', updateNightSummary);
+
+    // 快捷筛选切换
+    function setQuickFilter(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === cat) {
+          btn.classList.remove('bg-parchment-card', 'text-cinnabar');
+          btn.classList.add('bg-cinnabar', 'text-bronze-light');
+        } else {
+          btn.classList.add('bg-parchment-card', 'text-cinnabar');
+          btn.classList.remove('bg-cinnabar', 'text-bronze-light');
+        }
+      });
+      renderRooms();
+    }
+
+    // 顶部搜索栏触发筛选并滚动到客房区
+    function filterRooms() {
+      const cat = document.getElementById('searchCategory').value;
+      setQuickFilter(cat);
+      document.getElementById('rooms').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 渲染房型列表
+    function renderRooms() {
+      const grid = document.getElementById('roomsGrid');
+      const sortVal = document.getElementById('sortSelect').value;
+      const guestFilter = parseInt(document.getElementById('searchGuests').value || '1', 10);
+
+      let list = ROOMS_DATA.filter(room => {
+        const matchCat = currentCategory === 'all' || room.category === currentCategory;
+        const matchGuest = room.maxGuests >= (guestFilter > 2 ? 3 : 1);
+        return matchCat && matchGuest;
+      });
+
+      if (sortVal === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (sortVal === 'price-desc') list.sort((a, b) => b.price - a.price);
+      if (sortVal === 'area-desc') list.sort((a, b) => b.area - a.area);
+
+      grid.innerHTML = list.map(room => `
+        <div class="bg-parchment-card rounded-xl overflow-hidden shadow-md hover:shadow-xl transition duration-300 chinese-border flex flex-col justify-between group">
+          <div>
+            <div class="relative h-56 overflow-hidden">
+              <img src="${room.image}" alt="${room.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute top-3 left-3 px-2.5 py-1 bg-cinnabar text-bronze-light text-xs font-bold rounded shadow">
+                ${room.badge}
+              </div>
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 bg-black/65 text-white text-xs rounded backdrop-blur-sm">
+                ${room.area}㎡ · 最多 ${room.maxGuests} 人
+              </div>
+            </div>
+            <div class="p-5">
+              <div class="text-xs text-cinnabar font-bold tracking-wider mb-1">${room.categoryLabel} · ${room.bed}</div>
+              <h3 class="font-serif text-xl font-bold text-ink group-hover:text-cinnabar transition">${room.name}</h3>
+              <p class="text-xs text-ink-muted mt-2 line-clamp-2 leading-relaxed">${room.desc}</p>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                ${room.tags.map(t => `<span class="px-2 py-0.5 bg-parchment border border-bronze/40 text-ink-muted text-[11px] rounded">${t}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="px-5 py-4 bg-parchment/70 border-t border-bronze/25 flex items-center justify-between">
+            <div>
+              <span class="text-xs text-ink-muted">每晚低至</span>
+              <div class="text-cinnabar font-serif font-bold text-2xl">¥${room.price}<span class="text-xs font-sans font-normal text-ink-muted"> /晚</span></div>
+            </div>
+            <button onclick="openBookingModal('${room.id}')" class="px-5 py-2.5 palace-gradient text-bronze-light font-bold text-xs rounded-lg shadow hover:opacity-95 transition">
+              立即预订
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 打开预订模态框
+    function openBookingModal(roomId) {
+      selectedRoom = ROOMS_DATA.find(r => r.id === roomId);
+      if (!selectedRoom) return;
+
+      document.getElementById('modalRoomName').textContent = selectedRoom.name;
+      document.getElementById('modalRoomImg').src = selectedRoom.image;
+      document.getElementById('modalRoomDesc').textContent = selectedRoom.desc;
+      document.getElementById('modalRoomAmenities').textContent = selectedRoom.amenities;
+      document.getElementById('modalRoomTags').innerHTML = selectedRoom.tags.map(t =>
+        `<span class="px-2 py-0.5 bg-cinnabar/10 text-cinnabar text-xs font-medium rounded">${t}</span>`
+      ).join('');
+
+      // 同步首页选择的日期
+      document.getElementById('bookCheckIn').value = document.getElementById('searchCheckIn').value;
+      document.getElementById('bookCheckOut').value = document.getElementById('searchCheckOut').value;
+      document.getElementById('bookRoomCount').value = '1';
+      document.getElementById('bookAddon').value = '0';
+      document.getElementById('bookPromoCode').value = '';
+      document.getElementById('promoFeedback').classList.add('hidden');
+      appliedDiscount = { type: 'none', value: 0, code: '' };
+
+      recalcPrice();
+      const modal = document.getElementById('bookingModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 应用优惠礼遇码
+    function applyPromo() {
+      const code = document.getElementById('bookPromoCode').value.trim().toUpperCase();
+      const feedback = document.getElementById('promoFeedback');
+      feedback.classList.remove('hidden');
+
+      if (code === 'SANXINGDUI') {
+        appliedDiscount = { type: 'percent', value: 0.1, code };
+        feedback.textContent = '✓ 已激活「三星堆文化礼遇」：享受房费 9 折优惠！';
+        feedback.className = 'text-[11px] mt-1 text-green-700 font-bold';
+      } else if (code === 'DEYANG88') {
+        appliedDiscount = { type: 'fixed', value: 120, code };
+        feedback.textContent = '✓ 已激活「德阳文旅消费券」：立减 ¥120！';
+        feedback.className = 'text-[11px] mt-1 text-green-700 font-bold';
+      } else {
+        appliedDiscount = { type: 'none', value: 0, code: '' };
+        feedback.textContent = '✕ 无效礼遇码，请尝试输入 SANXINGDUI 或 DEYANG88';
+        feedback.className = 'text-[11px] mt-1 text-red-600';
+      }
+      recalcPrice();
+    }
+
+    // 实时核算订单总价
+    function recalcPrice() {
+      if (!selectedRoom) return;
+      const inStr = document.getElementById('bookCheckIn').value;
+      const outStr = document.getElementById('bookCheckOut').value;
+      const nights = calcNights(inStr, outStr);
+      const count = parseInt(document.getElementById('bookRoomCount').value, 10);
+      const addon = parseInt(document.getElementById('bookAddon').value, 10);
+
+      const roomSubtotal = selectedRoom.price * nights * count;
+      let discountAmount = 0;
+
+      if (appliedDiscount.type === 'percent') {
+        discountAmount = Math.round(roomSubtotal * appliedDiscount.value);
+      } else if (appliedDiscount.type === 'fixed') {
+        discountAmount = Math.min(appliedDiscount.value, roomSubtotal);
+      }
+
+      const finalTotal = roomSubtotal + addon - discountAmount;
+
+      document.getElementById('priceBreakdownText').textContent = `¥${selectedRoom.price} × ${nights} 晚 × ${count} 间`;
+      document.getElementById('subtotalText').textContent = `¥${roomSubtotal}`;
+
+      const addonRow = document.getElementById('addonRow');
+      if (addon > 0) {
+        addonRow.style.display = 'flex';
+        document.getElementById('addonPriceText').textContent = `+¥${addon}`;
+      } else {
+        addonRow.style.display = 'none';
+      }
+
+      const discountRow = document.getElementById('discountRow');
+      if (discountAmount > 0) {
+        discountRow.style.display = 'flex';
+        document.getElementById('discountText').textContent = `-¥${discountAmount}`;
+      } else {
+        discountRow.style.display = 'none';
+      }
+
+      document.getElementById('totalPriceText').textContent = `¥${finalTotal}`;
+      return { nights, count, addon, roomSubtotal, discountAmount, finalTotal };
+    }
+
+    // 提交预订并持久化到 localStorage
+    function submitBooking(e) {
+      e.preventDefault();
+      const guestName = document.getElementById('bookGuestName').value.trim();
+      const guestPhone = document.getElementById('bookGuestPhone').value.trim();
+      const checkIn = document.getElementById('bookCheckIn').value;
+      const checkOut = document.getElementById('bookCheckOut').value;
+      const pricing = recalcPrice();
+
+      const orderNo = 'MS' + Date.now().toString().slice(-8);
+      const newOrder = {
+        orderNo,
+        roomName: selectedRoom.name,
+        checkIn,
+        checkOut,
+        nights: pricing.nights,
+        count: pricing.count,
+        guestName,
+        guestPhone,
+        totalPrice: pricing.finalTotal,
+        status: '已确认',
+        createdAt: new Date().toLocaleString('zh-CN')
+      };
+
+      const orders = JSON.parse(localStorage.getItem('mingshu_hotel_orders') || '[]');
+      orders.unshift(newOrder);
+      localStorage.setItem('mingshu_hotel_orders', JSON.stringify(orders));
+
+      updateOrderBadge();
+      closeBookingModal();
+      showVoucher(newOrder);
+    }
+
+    // 展示电子确认单
+    function showVoucher(order) {
+      document.getElementById('voucherContent').innerHTML = `
+        <div class="flex justify-between border-b border-bronze/30 pb-1.5">
+          <span class="text-ink-muted">电子凭证号：</span>
+          <span class="font-bold text-cinnabar font-mono">${order.orderNo}</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-ink-muted">预订房型：</span>
+          <span class="font-bold text-ink">${order.roomName} (${order.count}间)</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-ink-muted">入离时间：</span>
+          <span class="font-medium">${order.checkIn} 至 ${order.checkOut} (${order.nights}晚)</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-ink-muted">入住宾客：</span>
+          <span class="font-medium">${order.guestName} (${order.guestPhone})</span>
+        </div>
+        <div class="flex justify-between pt-1.5 border-t border-bronze/30">
+          <span class="text-ink-muted">订单金额：</span>
+          <span class="font-bold text-cinnabar text-base">¥${order.totalPrice}</span>
+        </div>
+      `;
+      const modal = document.getElementById('voucherModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVoucherModal() {
+      const modal = document.getElementById('voucherModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 更新右上角订单数量角标
+    function updateOrderBadge() {
+      const orders = JSON.parse(localStorage.getItem('mingshu_hotel_orders') || '[]');
+      document.getElementById('orderBadge').textContent = orders.length;
+    }
+
+    // 打开我的订单中心
+    function openOrdersModal() {
+      const orders = JSON.parse(localStorage.getItem('mingshu_hotel_orders') || '[]');
+      const container = document.getElementById('ordersListContainer');
+
+      if (orders.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-ink-muted">
+            <p class="font-serif text-lg text-cinnabar mb-2">暂无预订记录</p>
+            <p class="text-xs">快去挑选心仪的三星堆文化主题客房吧！</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = orders.map((o, idx) => `
+          <div class="p-4 bg-parchment rounded-lg border border-bronze/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1 text-xs">
+              <div class="flex items-center space-x-2">
+                <span class="font-mono font-bold text-cinnabar">${o.orderNo}</span>
+                <span class="px-2 py-0.5 bg-green-100 text-green-800 rounded font-bold">${o.status}</span>
+              </div>
+              <div class="font-serif text-base font-bold text-ink">${o.roomName} · ${o.count}间</div>
+              <div class="text-ink-muted">入住：${o.checkIn} 至 ${o.checkOut}（共 ${o.nights} 晚）</div>
+              <div class="text-ink-muted">宾客：${o.guestName} · ${o.guestPhone}</div>
+            </div>
+            <div class="flex sm:flex-col items-end justify-between gap-2">
+              <div class="font-serif text-xl font-bold text-cinnabar">¥${o.totalPrice}</div>
+              <button onclick="cancelOrder(${idx})" class="px-3 py-1 border border-red-300 text-red-700 hover:bg-red-50 rounded text-xs transition">取消预订</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const modal = document.getElementById('ordersModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrdersModal() {
+      const modal = document.getElementById('ordersModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function cancelOrder(index) {
+      if (!confirm('确定要取消该笔预订吗？')) return;
+      const orders = JSON.parse(localStorage.getItem('mingshu_hotel_orders') || '[]');
+      orders.splice(index, 1);
+      localStorage.setItem('mingshu_hotel_orders', JSON.stringify(orders));
+      updateOrderBadge();
+      openOrdersModal();
+    }
+
+    // 页面启动初始化
+    initDates();
+    renderRooms();
+    updateOrderBadge();
+  </script>
+</body>
+</html>
